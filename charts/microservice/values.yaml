@@ -1,0 +1,34 @@
+# Giá trị mặc định. Mỗi service ghi đè trong environments/<môi trường>/<service>/values.yaml
+
+replicaCount: 1
+
+image:
+  repository: ""        # bắt buộc, ví dụ ghcr.io/nguyenvana/shops
+  tag: "latest"         # CI của service tự cập nhật
+  pullPolicy: IfNotPresent
+
+containerPort: 8000
+healthPath: /healthz
+
+# Biến môi trường thường: TÊN: giá trị
+env: {}
+
+# Biến môi trường lấy từ Secret
+envFromSecrets: []
+#  - name: DATABASE_URL
+#    secretName: shops-db
+#    key: DATABASE_URL
+
+# "host:port" cần sẵn sàng trước khi chạy ứng dụng (ví dụ database). Để trống nếu không cần.
+waitFor: ""
+
+ingress:
+  enabled: false
+  path: /
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 96Mi
+  limits:
+    memory: 256Mi

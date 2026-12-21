@@ -1,0 +1,15 @@
+# Chạy một lần khi PostgreSQL khởi tạo ổ đĩa trống: tạo database và user cho từng service
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-init
+data:
+  create-databases.sh: |
+    #!/bin/sh
+    set -e
+    psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" <<EOSQL
+      CREATE USER shops WITH PASSWORD '$SHOPS_DB_PASSWORD';
+      CREATE DATABASE shops OWNER shops;
+      CREATE USER orders WITH PASSWORD '$ORDERS_DB_PASSWORD';
+      CREATE DATABASE orders OWNER orders;
+    EOSQL

@@ -1,0 +1,20 @@
+# Application gốc (app of apps) của môi trường dev.
+# Nó chỉ làm một việc: tạo các Application con có trong thư mục apps/dev/.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: online-shop-dev
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/dangkhoa060205/online-shop-gitops.git
+    targetRevision: main
+    path: apps/dev
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: dev-postgres
+  namespace: argocd
+spec:
+  project: online-shop
+  source:
+    repoURL: https://github.com/dangkhoa060205/online-shop-gitops.git
+    targetRevision: main
+    path: environments/dev/postgres      # thư mục chứa YAML thuần
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: online-shop-dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

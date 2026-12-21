@@ -1,0 +1,17 @@
+# AppProject: giới hạn các Application của Online Shop chỉ được lấy cấu hình từ repo này
+# và chỉ được deploy vào namespace online-shop-*
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: online-shop
+  namespace: argocd
+spec:
+  description: Các service của Online Shop
+  sourceRepos:
+    - https://github.com/dangkhoa060205/online-shop-gitops.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: online-shop-*
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace

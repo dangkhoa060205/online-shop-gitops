@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: dev-shops
+  namespace: argocd
+spec:
+  project: online-shop
+  source:
+    repoURL: https://github.com/dangkhoa060205/online-shop-gitops.git
+    targetRevision: main
+    path: charts/microservice            # chart dùng chung
+    helm:
+      releaseName: shops                    # tên Deployment, Service, Ingress
+      valueFiles:
+        - ../../environments/dev/shops/values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: online-shop-dev
+  syncPolicy:
+    automated:
+      prune: true      # xóa tài nguyên không còn trong Git
+      selfHeal: true   # tự sửa nếu ai đó đổi tay trên cụm
+    syncOptions:
+      - CreateNamespace=true
