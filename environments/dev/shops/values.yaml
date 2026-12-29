@@ -1,17 +1,13 @@
 # Cấu hình service shops ở môi trường dev
 image:
   repository: ghcr.io/dangkhoa060205/shops
-  tag: "latest"          # CI của repo shops tự cập nhật dòng này
-
+  tag: "sha-4cbf1ab" # CI của repo shops tự cập nhật dòng này
 replicaCount: 2
-
 waitFor: postgres:5432
-
 envFromSecrets:
   - name: DATABASE_URL
     secretName: shops-db
     key: DATABASE_URL
-
 ingress:
   enabled: true
-  path: /                # mọi đường dẫn không thuộc service khác
+  path: / # mọi đường dẫn không thuộc service khác
