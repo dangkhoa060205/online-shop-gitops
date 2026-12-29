@@ -1,20 +1,15 @@
 # Cấu hình service orders ở môi trường dev
 image:
   repository: ghcr.io/dangkhoa060205/orders
-  tag: "latest"          # CI của repo orders tự cập nhật dòng này
-
+  tag: "sha-eaabf32" # CI của repo orders tự cập nhật dòng này
 replicaCount: 2
-
 waitFor: postgres:5432
-
 env:
-  SHOPS_URL: http://shops   # gọi shops qua tên Service trong cụm
-
+  SHOPS_URL: http://shops # gọi shops qua tên Service trong cụm
 envFromSecrets:
   - name: DATABASE_URL
     secretName: orders-db
     key: DATABASE_URL
-
 ingress:
   enabled: true
   path: /api/orders
